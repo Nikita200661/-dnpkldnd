@@ -1,0 +1,546 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #2C1810;
+    --secondary-color: #8B4513;
+    --accent-color: #D4AF37;
+    --light-bg: #F5EBE0;
+    --text-color: #2C1810;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Georgia', 'Garamond', serif;
+    line-height: 1.8;
+    color: var(--text-color);
+    background: linear-gradient(135deg, var(--light-bg) 0%, #FFF5E1 100%);
+    min-height: 100vh;
+}
+
+/* Навигация */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 1.2rem 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--accent-color);
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    text-shadow: 2px 2px 8px rgba(212, 175, 55, 0.5);
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    letter-spacing: 0.5px;
+}
+
+.nav-link:hover {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+    transform: translateY(-2px);
+}
+
+/* Страницы */
+.page {
+    display: none;
+    min-height: 70vh;
+    padding: 40px 20px;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.page-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #FFFAF0;
+    padding: 45px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    border: 1px solid var(--accent-color);
+}
+
+.page h1 {
+    color: var(--primary-color);
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    border-bottom: 3px solid var(--accent-color);
+    padding-bottom: 15px;
+}
+
+.page h2 {
+    color: var(--secondary-color);
+    font-size: 2rem;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+/* Главная страница */
+.home-content {
+    text-align: center;
+}
+
+.home-hero {
+    margin-bottom: 40px;
+}
+
+.home-hero h1 {
+    font-size: 3.5rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    border: none;
+    padding-bottom: 0;
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: var(--secondary-color);
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.button-container {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    padding: 30px 0;
+}
+
+.main-btn {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    color: white;
+    padding: 18px 50px;
+    font-size: 1.2rem;
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 6px 20px rgba(139, 69, 19, 0.35);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 35px rgba(212, 175, 55, 0.4);
+    border-color: white;
+}
+
+.main-btn:active {
+    transform: translateY(-2px);
+}
+
+/* Календарь на главной */
+.home-calendar {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 3px solid var(--accent-color);
+}
+
+.home-calendar h2 {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.event-card {
+    background: linear-gradient(135deg, #FFFAF0 0%, var(--light-bg) 100%);
+    border: 2px solid var(--accent-color);
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}
+
+.event-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(139, 69, 19, 0.3);
+    border-color: var(--secondary-color);
+}
+
+.event-date {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.event-card h4 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.event-card p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Содержимое About */
+.about-content {\n    font-size: 1.15rem;\n    line-height: 1.9;\n    color: #444;\n}\n\n.about-content p {\n    margin-bottom: 18px;\n}
+
+/* Сетка коллекций */
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.collection-card {
+    background: linear-gradient(135deg, var(--light-bg) 0%, #FFF5E1 100%);
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    position: relative;
+    overflow: hidden;
+}
+
+.collection-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+
+.collection-card:hover {
+    transform: translateY(-12px);
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    color: white;
+    border-color: white;
+    box-shadow: 0 15px 40px rgba(139, 69, 19, 0.35);
+}
+
+.collection-card h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.collection-card p {
+    font-size: 1.05rem;
+    opacity: 0.85;
+    line-height: 1.6;
+}
+
+/* Детальная страница коллекции */
+.collection-detail {
+    margin: 30px 0;
+    line-height: 1.8;
+}
+
+.collection-detail p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.photo-placeholder {
+    background: linear-gradient(135deg, var(--light-bg) 0%, #FFF5E1 100%);
+    border: 3px dashed var(--secondary-color);
+    border-radius: 12px;
+    padding: 70px 40px;
+    text-align: center;
+    margin: 35px 0;
+    color: var(--secondary-color);
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.back-btn {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    color: white;
+    padding: 12px 30px;
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    margin-top: 25px;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    transform: translateX(-5px);
+    box-shadow: 0 6px 15px rgba(139, 69, 19, 0.2);
+}
+
+/* Контакты */
+.contact-section {
+    margin-bottom: 50px;
+}
+
+.contact-section p {
+    font-size: 1.15rem;
+    margin-bottom: 20px;
+    color: #555;
+    line-height: 1.7;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 30px 0;
+    padding: 30px;
+    background: linear-gradient(135deg, #FFFAF0 0%, var(--light-bg) 100%);
+    border-radius: 10px;
+    border: 2px solid var(--accent-color);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    padding: 14px;
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+    color: var(--text-color);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #999;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 8px rgba(139, 69, 19, 0.25);
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+    color: white;
+    padding: 15px;
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    letter-spacing: 0.5px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(139, 69, 19, 0.35);
+}
+
+.submit-btn:active {
+    transform: translateY(-1px);
+}
+
+.contact-info {
+    background: linear-gradient(135deg, var(--light-bg) 0%, #FFF5E1 100%);
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 30px;
+    border-left: 5px solid var(--secondary-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+}
+
+/* Календарь событий */
+
+
+.event {
+    background: white;
+    padding: 20px;
+    border-left: 5px solid var(--accent-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+}
+
+.event:hover {
+    box-shadow: 0 8px 20px rgba(139, 69, 19, 0.2);
+    transform: translateX(8px);
+    border-left-color: var(--secondary-color);
+}
+
+.event strong {
+    color: var(--secondary-color);
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+/* Футер */
+footer {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+    border-top: 3px solid var(--accent-color);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Адаптивный дизайн */
+@media (max-width: 768px) {
+    .nav-menu {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .page-content {
+        padding: 25px;
+    }
+
+    .home-hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .page h1 {
+        font-size: 2.2rem;
+    }
+
+    .button-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-btn {
+        width: 100%;
+        padding: 16px 30px;
+    }
+
+    .collections-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .collection-card {
+        padding: 25px;
+    }
+
+    .event-card {
+        padding: 20px;
+    }
+
+    .photo-placeholder {
+        padding: 50px 20px;
+        font-size: 1.1rem;
+    }
+
+    .contact-form {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .back-btn {
+        width: 100%;
+    }
+}
